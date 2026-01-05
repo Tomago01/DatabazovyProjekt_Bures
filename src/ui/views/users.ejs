@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>Uživatelé</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<h1>Uživatelé</h1>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Jméno</th>
+    </tr>
+    <% users.forEach(u => { %>
+    <tr>
+        <td><%= u.UserID %></td>
+        <td><%= u.UserName %></td>
+    </tr>
+    <% }); %>
+</table>
+
+<a href="/">↩ Zpět</a>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>Rezervace</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<h1>Rezervace</h1>
+
+<table>
+    <tr>
+        <th>Uživatel</th>
+        <th>Zdroj</th>
+        <th>Množství</th>
+        <th>Datum</th>
+    </tr>
+    <% reservations.forEach(r => { %>
+    <tr>
+        <td><%= r.UserName %></td>
+        <td><%= r.ResourceName %></td>
+        <td><%= r.Quantity %></td>
+        <td><%= new Date(r.ReservationDate).toLocaleString() %></td>
+    </tr>
+    <% }); %>
+</table>
+
+<h2>Nová rezervace</h2>
+
+<form action="/reservations" method="POST">
+    <label>Uživatel:</label><br>
+    <select name="userId" required>
+        <option value="" selected disabled>Vyberte uživatele</option>
+        <% users.forEach(u => { %>
+            <option value="<%= u.UserID %>"><%= u.UserName %></option>
+        <% }); %>
+    </select><br>
+
+    <label>Zdroj:</label><br>
+    <select name="resourceId" required>
+        <option value="" selected disabled>Vyberte zdroj</option>
+        <% resources.forEach(r => { %>
+            <option value="<%= r.ResourceID %>"><%= r.ResourceName %></option>
+        <% }); %>
+    </select><br>
+
+    <label>Množství:</label><br>
+    <input type="number" name="quantity" min="1" required><br><br>
+
+    <button type="submit">Vytvořit rezervaci</button>
+</form>
+
+<!-- Zobrazení chyby pod formulářem -->
+<% if (errorMsg) { %>
+    <p style="color:red;"><%= errorMsg %></p>
+<% } %>
+
+<br>
+<a href="/">↩ Zpět</a>
+
+</body>
+</html>

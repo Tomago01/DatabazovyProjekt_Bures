@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>Import JSON</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div style="text-align: center; padding: 50px;">
+        <% if (success) { %>
+            <h1 style="color: green;">Import hotov</h1>
+            <p>Importováno: <%= count %> záznamů</p>
+        <% } else { %>
+            <h1 style="color: red;"> Import selhal</h1>
+            <p><%= message %></p>
+        <% } %>
+        <br><br>
+        <a href="/" style="display: inline-block; padding: 10px 20px; background: #4CAF50; color: white; text-decoration: none; border-radius: 5px;">↩ Zpět na hlavní stránku</a>
+    </div>
+</body>
+</html>

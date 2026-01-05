@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>Report rezervací</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<h1>Report rezervací</h1>
+
+<table>
+    <tr>
+        <th>#</th>
+        <th>Uživatel</th>
+        <th>Zdroj</th>
+        <th>Počet rezervací</th>
+        <th>Celkem kusů</th>
+        <th>První rezervace</th>
+        <th>Poslední rezervace</th>
+    </tr>
+    <% report.forEach((r, i) => { %>
+    <tr>
+        <td><%= i + 1 %></td>
+        <td><%= r.UserName %></td>
+        <td><%= r.ResourceName %></td>
+        <td><%= r.PocetRezervaci %></td>
+        <td><%= r.CelkemKusu %></td>
+        <td><%= new Date(r.PrvniRezervace).toLocaleString() %></td>
+        <td><%= new Date(r.PosledniRezervace).toLocaleString() %></td>
+    </tr>
+    <% }); %>
+</table>
+
+<a href="/">↩ Zpět</a>
+
+</body>
+</html>

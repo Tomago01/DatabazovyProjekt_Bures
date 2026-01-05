@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>Zdroje</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<h1>Zdroje</h1>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Název</th>
+        <th>Množství</th>
+        <th>Aktivní</th>
+        <th>Kategorie</th>
+    </tr>
+    <% resources.forEach(r => { %>
+    <tr>
+        <td><%= r.ResourceID %></td>
+        <td><%= r.ResourceName %></td>
+        <td><%= r.Quantity %></td>
+        <td><%= r.IsActive ? 'ANO' : 'NE' %></td>
+        <td><%= r.CategoryName || '-' %></td>
+    </tr>
+    <% }); %>
+</table>
+
+<a href="/">↩ Zpět</a>
+
+</body>
+</html>

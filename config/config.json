@@ -1,0 +1,12 @@
+{
+  "db": {
+    "server": "localhost",
+    "database": "ReservationSystem",
+    "user": "appuser",
+    "password": "Heslo123!",
+    "options": {
+      "encrypt": false,
+      "trustServerCertificate": true
+    }
+  }
+}
